@@ -1,13 +1,4 @@
-/*
-  YELLOW PAGES — ADVERTISEMENT DATA
-  ---------------------------------
-  Each object below creates ONE page with ONE advertisement.
-  To add a page: copy one complete object (from { to },), paste it
-  after the last object, add a comma between objects, then edit the values.
 
-  image: use a local image path, e.g. "images/my-business.jpg"
-  or a complete https:// image URL.
-*/
 window.ADVERTISEMENTS = [
  
   {
