@@ -34,7 +34,7 @@ window.ADVERTISEMENTS = [
     phone: "+91 7029438570",
     website: "",
     address: "anandaganja,Chakdaha,Nadia, West Bengal, India",
-    image: "Advertising.png",
+    image: "images/Advertising.png",
     imageCaption: "sprade your advertisment"
   },
    {
