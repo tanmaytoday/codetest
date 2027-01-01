@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+:root{--yellow:#f4d323;--ink:#171717;--paper:#fffdf2;--muted:#777;--line:#ded8bb}
+*{box-sizing:border-box}
+body{margin:0;background:#eeeade;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;min-height:100vh}
+.topbar{height:76px;background:#171717;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,6vw,90px);border-bottom:5px solid var(--yellow)}
+.brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none}
+.brand-mark{background:var(--yellow);color:#171717;font-family:Oswald,sans-serif;font-size:22px;font-weight:700;padding:8px 10px;transform:skew(-7deg)}
+.brand strong{display:block;font-family:Oswald,sans-serif;letter-spacing:1.5px;font-size:18px}
+.brand small{display:block;color:#c8c8c8;font-size:9px;letter-spacing:2px;margin-top:2px}
+.top-note{font-size:10px;letter-spacing:2px;color:#c8c8c8;font-weight:700}
+.shell{max-width:1060px;margin:0 auto;padding:18px 24px 20px}
+.intro{display:flex;align-items:end;justify-content:space-between;margin:0 0 18px;gap:20px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:3px;color:#8b7610;margin:0 0 8px}
+h1{font-family:Oswald,Impact,sans-serif;font-size:clamp(32px,4.2vw,46px);line-height:1;margin:0;letter-spacing:-.5px}
+.sub{color:#6c6a60;margin:10px 0 0;font-size:14px}
+.issue-chip{background:#fff9d8;border:1px solid #e8d77c;padding:9px 12px;border-radius:3px;font-size:9px;font-weight:800;letter-spacing:1.3px;white-space:nowrap}
+.dot{display:inline-block;width:7px;height:7px;background:#57945d;border-radius:50%;margin-right:7px}
+.book-wrap{position:relative;perspective:1600px}
+.book{background:#d5cda9;padding:13px;border-radius:4px;box-shadow:0 16px 30px #26200f25,0 3px 6px #26200f18}
+.page{position:relative;min-height:480px;background:var(--paper);padding:clamp(18px,4vw,42px);overflow:hidden;border:1px solid #e5dfc9;transform-origin:left center;transition:transform .32s ease,opacity .32s ease}
+.page.turning-next{transform:rotateY(-5deg);opacity:.75}
+.page.turning-prev{transform:rotateY(5deg);opacity:.75}
+.page:before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:linear-gradient(90deg,#00000012,transparent);pointer-events:none}
+.page-topline{display:flex;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:9px;font-family:Oswald,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px}
+.page-topline span:last-child{color:#8a7718}
+.ad-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(20px,4vw,48px);padding:34px 0 26px;align-items:center}
+.ad-kicker{font-size:9px;letter-spacing:2px;font-weight:800;color:#927c10;margin:0 0 12px}
+.ad-copy h2{font-family:Oswald,Impact,sans-serif;font-size:clamp(35px,5vw,58px);line-height:.98;text-transform:uppercase;margin:0 0 17px;max-width:560px;overflow-wrap:anywhere}
+.ad-description{font-size:14px;line-height:1.7;color:#57564e;max-width:480px;margin:0 0 20px}
+.ad-services{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+.service{font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;border:1px solid #d9d1a9;padding:7px 9px;background:#fff9d9}
+.contact-panel{background:var(--yellow);padding:15px 18px;display:flex;flex-direction:column;align-items:flex-start;max-width:390px;border-left:6px solid var(--ink)}
+.contact-label{font-size:9px;font-weight:800;letter-spacing:2px}
+.contact-panel a{font-family:Oswald,sans-serif;font-size:clamp(23px,3vw,34px);font-weight:700;color:#171717;text-decoration:none;line-height:1.3}
+.website{font-size:11px;font-weight:700;margin-top:2px}
+.address{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:#5b594e;margin-top:17px;max-width:390px;line-height:1.5}
+.pin{font-size:19px;color:#8c7812;line-height:1}
+.ad-visual{min-width:0}
+.image-frame{position:relative;height:285px;background:#e9e2bd;border:9px solid white;outline:1px solid #d9d1b5;box-shadow:0 5px 18px #00000018;overflow:hidden;transform:rotate(1deg)}
+.image-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.image-stamp{position:absolute;right:12px;bottom:12px;background:var(--yellow);border:2px solid var(--ink);padding:9px 11px;font-family:Oswald,sans-serif;font-size:15px;font-weight:700;line-height:1.05;text-align:center;transform:rotate(-5deg)}
+.visual-caption{font-family:Oswald,sans-serif;font-weight:700;letter-spacing:1.4px;font-size:13px;margin:17px 0 0;text-align:right}
+.ad-number{font-size:9px;color:#777;letter-spacing:1.4px;text-align:right;margin-top:7px}
+.page-footer{border-top:1px solid #d8d1b8;padding-top:10px;display:flex;justify-content:space-between;font-size:8px;letter-spacing:1.5px;font-weight:800;color:#777}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:23px auto 12px;max-width:620px}
+.nav-btn,.go-btn{border:0;background:#191919;color:white;padding:12px 17px;font:700 11px 'DM Sans',sans-serif;letter-spacing:.6px;cursor:pointer;border-radius:2px;transition:background .2s,transform .2s}
+.nav-btn:hover,.go-btn:hover{background:#6f5d0b;transform:translateY(-1px)}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.page-counter{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700}
+.page-counter label{letter-spacing:1px;color:#777;font-size:9px}
+.page-counter input{width:65px;border:1px solid #cfc8ad;background:#fffdf4;padding:10px 7px;font:700 14px 'DM Sans',sans-serif;text-align:center;border-radius:2px}
+.of{color:#777}.of b{color:#171717}
+.go-btn{padding:11px 13px;background:var(--yellow);color:#171717}
+.progress-track{height:4px;background:#d9d3c0;max-width:620px;margin:auto}
+.progress-bar{height:100%;width:0;background:#b69a13;transition:width .25s}
+.tip{text-align:center;font-size:10px;color:#888;margin:11px 0 28px}
+.howto{display:flex;align-items:center;gap:15px;background:#fffdf5;border:1px solid #e0dac5;padding:17px 19px;margin-top:20px}
+.howto-icon{width:38px;height:38px;display:grid;place-items:center;background:#fff0a0;border-radius:50%;font-size:20px;flex:none}
+.howto h3{font-size:13px;margin:0 0 4px}
+.howto p{font-size:11px;color:#6e6b60;line-height:1.5;margin:0}
+code{background:#f1ebd1;padding:2px 4px;color:#5d4e0b}
+.help-link{margin-left:auto;color:#77630b;font-size:10px;font-weight:800;text-decoration:none;white-space:nowrap}
+.site-footer{text-align:center;background:#171717;color:#bcbcbc;padding:18px;font-size:9px;letter-spacing:2px}
+.site-footer span{color:var(--yellow);padding:0 6px}
+@media(max-width:680px){.top-note{display:none}.shell{padding:26px 13px 20px}.intro{align-items:flex-start;flex-direction:column}.page{min-height:0;padding:18px}.ad-layout{grid-template-columns:1fr;padding:24px 0 20px;gap:22px}.ad-copy h2{font-size:39px}.image-frame{height:220px}.ad-visual{order:-1}.page-footer{font-size:7px}.controls{gap:7px}.nav-btn{padding:11px 10px}.nav-btn span{display:none}.page-counter{gap:5px}.howto{align-items:flex-start;flex-wrap:wrap}.help-link{margin-left:53px}}
+
+.top-actions{display:flex;align-items:center;gap:20px}.index-link{color:#f4d323;text-decoration:none;border:1px solid #74651b;padding:9px 12px;font-size:9px;font-weight:800;letter-spacing:1px}.index-link:hover{background:#f4d323;color:#171717}@media(max-width:680px){.top-actions{gap:0}.index-link{font-size:8px;padding:8px}}
+
+
+/* 25 selectable advertisement design styles.
+   Choose one by setting style: "NN-style-name" in ads.js. */
+.page{--style-accent:#f4d323;--style-ink:#171717;--style-paper:#fffdf2;--style-soft:#fff8d8;background:var(--style-paper);color:var(--style-ink)}
+.page .page-topline{border-color:var(--style-ink)}
+.page .page-topline span:last-child,.page .ad-kicker,.page .pin{color:var(--style-accent)}
+.page .contact-panel{background:var(--style-accent);border-left-color:var(--style-ink)}
+.page .service{background:var(--style-soft);border-color:color-mix(in srgb,var(--style-accent),#777 35%)}
+.page .image-stamp{background:var(--style-accent);color:var(--style-ink);border-color:var(--style-ink)}
+.page .page-footer{border-color:color-mix(in srgb,var(--style-ink),transparent 75%)}
+.page.style-01-classic-yellow{--style-accent:#f4d323;--style-soft:#fff8d8}
+.page.style-02-modern-minimal{--style-accent:#4b91a8;--style-paper:#fff;--style-soft:#edf5f7}
+.page.style-03-bold-corporate{--style-accent:#164b83;--style-paper:#f7f9fc;--style-soft:#e6eef8;color:#10243a}
+.page.style-04-elegant-luxury{--style-accent:#b49a60;--style-paper:#faf7f0;--style-soft:#f0e9d9}
+.page.style-05-small-business{--style-accent:#e66d42;--style-paper:#fffaf5;--style-soft:#fff0e8}
+.page.style-06-premium-enterprise{--style-accent:#172c4d;--style-paper:#f5f7fa;--style-soft:#e7edf5}
+.page.style-07-clean-medical{--style-accent:#38a99a;--style-paper:#f7fffd;--style-soft:#e5f7f3}
+.page.style-08-hospitality{--style-accent:#b8753c;--style-paper:#fff9f1;--style-soft:#f8eadb}
+.page.style-09-food-fresh{--style-accent:#5d9b48;--style-paper:#fbfff7;--style-soft:#edf7e6}
+.page.style-10-travel-adventure{--style-accent:#168aa0;--style-paper:#f3fcff;--style-soft:#e1f5fa}
+.page.style-11-tech-startup{--style-accent:#7455d9;--style-paper:#faf8ff;--style-soft:#eee9ff}
+.page.style-12-creative-studio{--style-accent:#d84d8b;--style-paper:#fff8fc;--style-soft:#fce8f2}
+.page.style-13-real-estate{--style-accent:#315b46;--style-paper:#f8fbf8;--style-soft:#e9f1eb}
+.page.style-14-education{--style-accent:#d59a22;--style-paper:#fffdf6;--style-soft:#fbf0d3}
+.page.style-15-beauty-fashion{--style-accent:#bd789e;--style-paper:#fff9fc;--style-soft:#f7eaf1}
+.page.style-16-industrial{--style-accent:#59636e;--style-paper:#f8f9fa;--style-soft:#e9edf0}
+.page.style-17-legal-professional{--style-accent:#253b5a;--style-paper:#fbfaf7;--style-soft:#e9edf2}
+.page.style-18-auto-services{--style-accent:#d94b3d;--style-paper:#fff9f8;--style-soft:#fce9e6}
+.page.style-19-agriculture{--style-accent:#63843b;--style-paper:#fbfff6;--style-soft:#edf4df}
+.page.style-20-wedding-events{--style-accent:#ad8b9d;--style-paper:#fffafd;--style-soft:#f4eaf0}
+.page.style-21-dark-premium{--style-accent:#e0b64d;--style-paper:#20242b;--style-ink:#f8f4e9;--style-soft:#343943;color:#f8f4e9}
+.page.style-21-dark-premium .ad-description,.page.style-21-dark-premium .address,.page.style-21-dark-premium .page-footer{color:#d0d0d0}
+.page.style-21-dark-premium .contact-panel{color:#171717}
+.page.style-22-newspaper{--style-accent:#a33b32;--style-paper:#fffefa;--style-soft:#f4eee8}
+.page.style-22-newspaper .ad-copy h2{font-family:Georgia,serif;letter-spacing:-1.5px;text-transform:none}
+.page.style-23-geometric{--style-accent:#e0a12c;--style-paper:#fffdf7;--style-soft:#f9efd9}
+.page.style-23-geometric .image-frame{transform:rotate(-2deg);border-width:5px}
+.page.style-24-organic-natural{--style-accent:#718b66;--style-paper:#f8faf3;--style-soft:#eaf0e2}
+.page.style-24-organic-natural .image-frame{border-radius:28px 4px 28px 4px;overflow:hidden}
+.page.style-25-vibrant-pop{--style-accent:#ef4c63;--style-paper:#fff9fa;--style-soft:#ffe8ec}
+.page.style-25-vibrant-pop .ad-copy h2{text-shadow:2px 2px 0 #ef4c6325}
+
+
+/* Active advertisement theme variables: each ad's style class controls its page. */
+.page[class*="style-"]{
+  background:var(--style-paper,var(--paper));
+  color:var(--style-ink,var(--ink));
+}
+.page[class*="style-"] .page-topline{border-color:var(--style-accent,var(--ink))}
+.page[class*="style-"] .page-topline span:last-child,
+.page[class*="style-"] .ad-kicker,
+.page[class*="style-"] .pin,
+.page[class*="style-"] .visual-caption{color:var(--style-accent,var(--ink))}
+.page[class*="style-"] .service{
+  border-color:var(--style-accent,var(--line));
+  background:var(--style-soft,var(--paper));
+}
+.page[class*="style-"] .contact-panel{
+  background:var(--style-accent,var(--yellow));
+  color:var(--style-ink,var(--ink));
+  border-left-color:var(--style-ink,var(--ink));
+}
+.page[class*="style-"] .contact-panel a{color:var(--style-ink,var(--ink))}
+.page[class*="style-"] .image-stamp{
+  background:var(--style-accent,var(--yellow));
+  color:var(--style-ink,var(--ink));
+  border-color:var(--style-ink,var(--ink));
+}
+.page[class*="style-"] .page-footer{border-color:var(--style-accent,var(--line))}
+.page.style-21-dark-premium .contact-panel,
+.page.style-21-dark-premium .contact-panel a,
+.page.style-21-dark-premium .image-stamp{color:#171717}
+
+
+/* Compact mobile header and reduce the gap before the advertisement. */
+@media (max-width:680px){
+  .topbar{
+    height:60px;
+    padding:0 10px;
+    border-bottom-width:3px;
+  }
+  .brand{gap:7px}
+  .brand-mark{font-size:17px;padding:6px 8px}
+  .brand strong{font-size:15px;letter-spacing:1px}
+  .brand small{font-size:7px;letter-spacing:1.2px;margin-top:1px}
+  .top-actions{gap:5px}
+  .index-link{font-size:7px;letter-spacing:.4px;padding:7px 6px}
+  .shell{padding:12px 10px 16px}
+  .intro{margin:0 0 12px;gap:8px}
+  .eyebrow{font-size:8px;letter-spacing:2px;margin:0 0 4px}
+  .intro h1{font-size:30px;line-height:1}
+  .sub{font-size:12px;margin:5px 0 0}
+  .issue-chip{padding:6px 9px;font-size:8px}
+}

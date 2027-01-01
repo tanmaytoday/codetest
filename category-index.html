@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4d323">
+  <title>Category Index — Dattatreya Advertising </title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .index-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:10px 0 24px}
+    .index-head h1{font-size:clamp(34px,5vw,50px)}
+    .back-link{display:inline-block;background:#171717;color:#fff;text-decoration:none;padding:12px 16px;font-size:10px;font-weight:800;letter-spacing:1px}
+    .search-label{display:block;font-size:10px;font-weight:800;letter-spacing:1.4px;color:#77630b;margin:0 0 8px}.index-search{width:100%;border:1px solid #d4cba9;background:#fffdf4;padding:14px 15px;font:500 14px 'DM Sans',sans-serif;margin:0 0 22px;outline-color:#b69a13}
+    .category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .category-card{background:#fffdf5;border:1px solid #ded8bb;box-shadow:0 4px 12px #26200f0a}
+    .category-title{display:flex;justify-content:space-between;align-items:center;background:#f4d323;padding:13px 16px;font-family:Oswald,sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:.5px}
+    .category-count{font:700 10px 'DM Sans',sans-serif;background:#171717;color:white;padding:5px 8px}
+    .business-list{list-style:none;margin:0;padding:4px 16px}
+    .business-list li{border-bottom:1px solid #ece7d4}
+    .business-list li:last-child{border-bottom:0}
+    .business-list a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;color:#242424;text-decoration:none;font-size:12px;font-weight:700}
+    .business-list a:hover{color:#8a7110}
+    .page-jump{color:#8a7718;font-size:10px;white-space:nowrap}
+    .empty{padding:25px;background:#fffdf5;color:#777;text-align:center;grid-column:1/-1}
+    .index-summary{font-size:12px;color:#777;margin:-10px 0 17px}
+    @media(max-width:650px){.category-grid{grid-template-columns:1fr}.index-head{align-items:flex-start;flex-direction:column}.top-note{display:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="category-index.html">
+      <span class="brand-mark">YP</span>
+      <span><strong>Dattatreya Advertising</strong><small>LOCAL BUSINESS DIRECTORY</small></span>
+    </a>
+    <div class="top-actions"><a class="index-link" href="style-library.html">25 PAGE STYLES</a><div class="top-note">CATEGORY INDEX</div></div>
+  </header>
+  <main class="shell">
+    <div class="index-head">
+      <div>
+        <p class="eyebrow">CONTENTS • QUICK PAGE ACCESS</p>
+        <h1>Browse by category.</h1>
+        <p class="sub">Choose a category, then jump directly to any advertisement page.</p>
+      </div>
+      <a class="back-link" href="index.html?page=1">OPEN FLIPBOOK →</a>
+    </div>
+    <label class="search-label" for="search">SEARCH BY BUSINESS NAME OR CATEGORY</label>
+    <input id="search" class="index-search" type="search" placeholder="Type a business name, shop name, category, service or location…" aria-label="Search by business name, shop name, category, service or location">
+    <p id="summary" class="index-summary"></p>
+    <section id="categoryGrid" class="category-grid" aria-live="polite"></section>
+  </main>
+  <footer class="site-footer"> Dattatreya Advertising <span>•</span> CATEGORY INDEX</footer>
+  <script src="ads.js"></script>
+  <script>
+    const ads = Array.isArray(window.ADVERTISEMENTS) ? window.ADVERTISEMENTS : [];
+    const grid = document.getElementById("categoryGrid");
+    const search = document.getElementById("search");
+    const summary = document.getElementById("summary");
+
+    function renderIndex() {
+      const query = search.value.trim().toLowerCase();
+      const groups = new Map();
+      ads.forEach((ad, index) => {
+        const category = ad.category || "OTHER BUSINESSES";
+        if (!groups.has(category)) groups.set(category, []);
+        groups.get(category).push({ ad, page: index + 1 });
+      });
+
+      grid.replaceChildren();
+      let visible = 0;
+      for (const [category, entries] of groups) {
+        const matches = entries.filter(({ad}) =>
+          category.toLowerCase().includes(query) ||
+          String(ad.businessName || "").toLowerCase().includes(query) ||
+          String(ad.tagline || "").toLowerCase().includes(query) ||
+          String(ad.address || "").toLowerCase().includes(query) ||
+          (Array.isArray(ad.services) ? ad.services.join(" ") : "").toLowerCase().includes(query)
+        );
+        if (!matches.length) continue;
+        visible += matches.length;
+        const card = document.createElement("article");
+        card.className = "category-card";
+        const heading = document.createElement("div");
+        heading.className = "category-title";
+        const title = document.createElement("span");
+        title.textContent = category;
+        const count = document.createElement("span");
+        count.className = "category-count";
+        count.textContent = matches.length + (matches.length === 1 ? " LISTING" : " LISTINGS");
+        heading.append(title, count);
+        const list = document.createElement("ul");
+        list.className = "business-list";
+        matches.forEach(({ad, page}) => {
+          const li = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = "index.html?page=" + page;
+          const name = document.createElement("span");
+          name.textContent = ad.businessName || "Untitled business";
+          const jump = document.createElement("span");
+          jump.className = "page-jump";
+          jump.textContent = "PAGE " + page + " →";
+          link.append(name, jump);
+          li.append(link);
+          list.append(li);
+        });
+        card.append(heading, list);
+        grid.append(card);
+      }
+      summary.textContent = visible + " advertisement page(s) across " +
+        [...groups.keys()].filter(category => {
+          return groups.get(category).some(({ad}) =>
+            category.toLowerCase().includes(query) ||
+            String(ad.businessName || "").toLowerCase().includes(query) ||
+            String(ad.tagline || "").toLowerCase().includes(query) ||
+            String(ad.address || "").toLowerCase().includes(query) ||
+            (Array.isArray(ad.services) ? ad.services.join(" ") : "").toLowerCase().includes(query)
+          );
+        }).length + " category/categories.";
+      if (!visible) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No matching businesses found. Try another search.";
+        grid.append(empty);
+      }
+    }
+    search.addEventListener("input", renderIndex);
+    renderIndex();
+  </script>
+</body>
+</html>

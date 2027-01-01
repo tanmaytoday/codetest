@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4d323">
+  <title>Dattatreya Advertising  — Business contact Directory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Yellow Pages home">
+      <span class="brand-mark">DA</span>
+      <span><strong>Dattatreya Advertising</strong><small>BUSINESS CONTACT DIRECTORY</small></span>
+    </a>
+    <div class="top-actions"><a class="index-link" href="style-library.html">25 PAGE STYLES</a><a class="index-link" href="category-index.html">☷ CATEGORY INDEX</a><div class="top-note">YOUR LOCAL BUSINESS GUIDE</div></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">THE BUSINESS CONTACT</p>
+        <h1>Find the right business contact.</h1>
+        <p class="sub">Browse business advertisements, one page at a time.</p>
+      </div>
+      <div class="issue-chip"><span class="dot"></span> DIGITAL EDITION</div>
+    </section>
+
+    <section class="book-wrap" aria-label="Digital Yellow Pages flipbook">
+      <div class="book">
+        <div class="page" id="page">
+          <div class="page-topline"><span>Advertising Pages</span><span id="category">BUSINESS DIRECTORY </span></div>
+          <div class="ad-layout">
+            <div class="ad-copy">
+              <p class="ad-kicker" id="tagline">LOCAL BUSINESS • QUALITY SERVICE</p>
+              <h2 id="businessName">Business Name</h2>
+              <p class="ad-description" id="description">Your business description will appear here. Edit the advertisement data to make this page your own.</p>
+              <div class="ad-services" id="services"></div>
+              <div class="contact-panel">
+                <span class="contact-label">CALL TODAY</span>
+                <a id="phone" href="tel:+910000000000">+91 00000 00000</a>
+                <span id="website" class="website">www.example.com</span>
+              </div>
+              <div class="address"><span class="pin">⌖</span><span id="address">Business address, City, State</span></div>
+            </div>
+            <div class="ad-visual">
+              <div class="image-frame">
+                <img id="businessImage" src="https://" alt="Business advertisement image">
+                <span class="image-stamp">LOCAL<br>EXPERTS</span>
+              </div>
+              <div class="visual-caption" id="imageCaption">GREAT VALUE.</div>
+              <div class="ad-number" id="adNumber">ADVERTISEMENT 0001</div>
+            </div>
+          </div>
+          <div class="page-footer"><span>MAKE THE RIGHT CONNECTION</span><span id="footerBusiness">BUSINESS DIRECTORY</span></div>
+        </div>
+      </div>
+      <div class="book-shadow"></div>
+    </section>
+
+    <nav class="controls" aria-label="Flipbook navigation">
+      <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous page">← <span>Previous</span></button>
+      <div class="page-counter">
+        <label for="pageInput">PAGE</label>
+        <input id="pageInput" type="number" min="1" value="1" inputmode="numeric">
+        <span class="of">/ <b id="totalPages">0</b></span>
+        <button class="go-btn" id="goBtn" type="button">GO</button>
+      </div>
+      <button class="nav-btn next" id="nextBtn" type="button"><span>Next</span> →</button>
+    </nav>
+
+    <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+    <p class="tip">Tip: Use the arrow keys on your keyboard to turn pages.</p>
+
+   
+  </main>
+
+  <footer class="site-footer">Dattatreya Advertising <span>•</span> CONNECTING  BUSINESSES</footer>
+  <script src="ads.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
