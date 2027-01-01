@@ -47,7 +47,7 @@ window.ADVERTISEMENTS = [
     phone: "+91 0000000",
     website: "www.yourbusiness.com",
     address: "Main Road, Your Town, West Bengal, India",
-    image: "demo2.png",
+    image: "images/demo2.png",
     imageCaption: "GOOD SERVICE. GREAT VALUE."
   }
  
